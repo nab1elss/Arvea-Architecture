@@ -1,0 +1,16 @@
+# Leftover root public folder (if any)
+/public/
+
+# Frontend dependencies
+frontend/node_modules/
+
+# Backend secrets, vendor & Vercel local state
+backend/.env
+backend/.env.local
+backend/.vercel/
+backend/vendor/
+backend/storage/logs/*.log
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*.php
+backend/bootstrap/cache/*.php

@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+@source '../../../backend/resources/views/**/*.blade.php';
+@source '../../../backend/vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../../backend/storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display,
+h1,
+h2 {
+    font-family: var(--font-display);
+}
+
+/* Smooth, comfortable native scrolling */
+html {
+    scroll-behavior: smooth;
+    background-color: #0e0c0a;
+}
+
+/* Warm dark smoked-oak header on scroll */
+#header.is-scrolled {
+    background-color: rgba(16, 13, 10, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(214, 180, 140, 0.12);
+}
+
+/* Subtle architectural wood-slat surface (smoked cedar & warm ambient glow) */
+.arch-surface-wood {
+    background-color: #110e0b;
+    background-image:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(186, 138, 86, 0.09), transparent 70%),
+        repeating-linear-gradient(
+            90deg,
+            rgba(214, 180, 140, 0.028) 0px,
+            rgba(214, 180, 140, 0.028) 1px,
+            transparent 1px,
+            transparent 26px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(168, 122, 74, 0.018) 0px,
+            rgba(168, 122, 74, 0.018) 2px,
+            transparent 2px,
+            transparent 120px
+        );
+}
+
+/* Subtle architectural drafting-grid & warm stone surface */
+.arch-surface-blueprint {
+    background-color: #15120f;
+    background-image:
+        radial-gradient(ellipse 65% 50% at 85% 15%, rgba(196, 150, 98, 0.075), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 15% 85%, rgba(160, 118, 72, 0.055), transparent 65%),
+        linear-gradient(to right, rgba(214, 180, 140, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(214, 180, 140, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+}
+
+/* Active navigation link subtle warm underline */
+.nav-link.is-active {
+    color: #ffffff;
+}
+
+.nav-link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background-color: #e6c9a2;
+    border-radius: 9999px;
+}
+
+/* Fixed fraction pagination (01/04) safely positioned by wrapper */
+.home-pagination {
+    position: static !important;
+    width: auto !important;
+    left: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.1rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.home-pagination .swiper-pagination-total {
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-top: 0.15rem;
+}
+
+@media (min-width: 1024px) {
+    .home-pagination {
+        font-size: 3rem;
+    }
+
+    .home-pagination .swiper-pagination-total {
+        font-size: 1.35rem;
+        margin-top: 0.25rem;
+    }
+}
+
+/* Subtle, calm scroll reveal without distracting motion */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
